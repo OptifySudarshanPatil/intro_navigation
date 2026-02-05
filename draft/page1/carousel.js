@@ -39,14 +39,20 @@ const CarouselManager = (() => {
                 offset = offset - itemCount;
             }
             
-            // Only show items within visible range (current, incoming, outgoing)
-            // Hide items that are wrapped around from the back
+            // Only show items within visible range: -1, 0, +1
+            item.classList.remove('active');
+            item.style.transform = `translateY(${offset * itemHeight}em)`;
+            
             if (offset >= -1 && offset <= 1) {
                 item.style.visibility = 'visible';
-                item.style.transform = `translateY(${offset * itemHeight}em)`;
+                
+                // Mark current as active (more opaque)
+                if (offset === 0) {
+                    item.classList.add('active');
+                }
             } else {
+                // Hide items that are wrapping around
                 item.style.visibility = 'hidden';
-                item.style.transform = `translateY(${offset * itemHeight}em)`;
             }
         });
 
