@@ -8,6 +8,7 @@ const ImageCarousel = (() => {
     const TOTAL_SLOTS = 4;
     const AUTO_RETURN_DELAY = 500; // 500ms after completion
     const SCROLL_THROTTLE = 800; // Minimum time between scroll advances (ms)
+    const SWIPE_THRESHOLD = 50; // Minimum swipe distance in pixels
     
     let currentSlot = 0;
     let currentImageInSlot = 0;
@@ -15,6 +16,10 @@ const ImageCarousel = (() => {
     let isCompleted = false;
     let lastScrollTime = 0;
     let isScrolling = false;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchEndX = 0;
+    let touchEndY = 0;
 
     /**
      * Get all carousel tracks
@@ -88,6 +93,39 @@ const ImageCarousel = (() => {
     };
 
     /**
+     * Move to previous image
+     */
+    const previousImage = () => {
+        if (currentSlot === 0 && currentImageInSlot === 0) {
+            // Already at the beginning
+            return;
+        }
+
+        currentImageInSlot--;
+
+        if (currentImageInSlot < 0) {
+            // Move to previous slot
+            currentSlot--;
+            currentImageInSlot = IMAGES_PER_SLOT - 1;
+
+            // Show previous slot and hide others (only for landscape)
+            if (isLandscapeMobile()) {
+                const slots = document.querySelectorAll('.carousel-slot');
+                slots.forEach((slot, index) => {
+                    if (index === currentSlot) {
+                        slot.classList.add('active');
+                    } else {
+                        slot.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        updateCarouselPosition(getTracks()[currentSlot]);
+        updateProgressBar();
+    };
+
+    /**
      * Handle carousel completion
      */
     const handleCompletion = () => {
@@ -104,6 +142,59 @@ const ImageCarousel = (() => {
         // This will be overridden in main.js to use PageNavigation
         // Default behavior for reference
         console.log('Returning to page 1');
+    };
+
+    /**
+     * Handle touch start
+     */
+    const handleTouchStart = (event) => {
+        if (isCompleted) return;
+        
+        touchStartX = event.changedTouches[0].screenX;
+        touchStartY = event.changedTouches[0].screenY;
+    };
+
+    /**
+     * Handle touch end and detect swipe
+     */
+    const handleTouchEnd = (event) => {
+        if (isCompleted || isScrolling) return;
+
+        touchEndX = event.changedTouches[0].screenX;
+        touchEndY = event.changedTouches[0].screenY;
+
+        handleSwipe();
+    };
+
+    /**
+     * Detect swipe direction and navigate
+     */
+    const handleSwipe = () => {
+        const currentTime = Date.now();
+        if (currentTime - lastScrollTime < SCROLL_THROTTLE) {
+            return;
+        }
+
+        const deltaX = touchEndX - touchStartX;
+        const deltaY = touchEndY - touchStartY;
+        
+        // Check if horizontal swipe is more significant than vertical
+        if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > SWIPE_THRESHOLD) {
+            isScrolling = true;
+            lastScrollTime = currentTime;
+
+            if (deltaX < 0) {
+                // Swipe left - go to next image
+                nextImage();
+            } else {
+                // Swipe right - go to previous image
+                previousImage();
+            }
+
+            setTimeout(() => {
+                isScrolling = false;
+            }, SCROLL_THROTTLE);
+        }
     };
 
     /**
@@ -164,11 +255,15 @@ const ImageCarousel = (() => {
 
         updateProgressBar();
 
-        // Add scroll event listener for manual control
+        // Add scroll and touch event listeners for manual control
         const page3 = document.getElementById('page3');
         if (page3) {
+            // Mouse/trackpad scroll
             page3.addEventListener('wheel', handleScroll, { passive: false });
-            page3.addEventListener('touchmove', handleScroll, { passive: false });
+            
+            // Touch swipe
+            page3.addEventListener('touchstart', handleTouchStart, { passive: true });
+            page3.addEventListener('touchend', handleTouchEnd, { passive: true });
         }
     };
 
@@ -178,11 +273,12 @@ const ImageCarousel = (() => {
     const stop = () => {
         clearTimeout(autoReturnTimeout);
         
-        // Remove scroll event listeners
+        // Remove event listeners
         const page3 = document.getElementById('page3');
         if (page3) {
             page3.removeEventListener('wheel', handleScroll);
-            page3.removeEventListener('touchmove', handleScroll);
+            page3.removeEventListener('touchstart', handleTouchStart);
+            page3.removeEventListener('touchend', handleTouchEnd);
         }
     };
 
@@ -190,6 +286,7 @@ const ImageCarousel = (() => {
         init,
         stop,
         nextImage,
+        previousImage,
         returnToPage1,
         isCompleted: () => isCompleted
     };
