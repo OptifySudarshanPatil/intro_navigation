@@ -532,18 +532,22 @@ body {
     .service-title {
         font-size: 1.1rem;
         margin-bottom: 0.2rem;
+        width: 95%;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .carousel-slots {
         gap: 0;
         max-height: calc(100vh - 70px);
         overflow: hidden;
-        width: 100%;
+        width: 95%;
         max-width: none;
+        margin: 0 auto;
     }
 
     .carousel-wrapper {
-        height: calc(100vh - 80px);
+        height: 100%;
         width: 100%;
     }
 
@@ -552,7 +556,8 @@ body {
         height: calc(100vh - 100px);
         display: flex;
         flex-direction: column;
-        width: 100%;
+        width: 95%;
+        margin: 0 auto;
     }
 
     .carousel-slot {
@@ -561,6 +566,11 @@ body {
 
     .carousel-slot.active {
         display: block;
+    }
+
+    .progress-indicator {
+        width: 95%;
+        margin: 0 auto;
     }
 
     .carousel-image {
