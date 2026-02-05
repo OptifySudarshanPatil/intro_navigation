@@ -18,18 +18,11 @@ document.addEventListener('DOMContentLoaded', () => {
         CarouselManager.init();
     }
     
-    // Show page 2 hint after 5 seconds on page 1
-    const page2Hint = document.getElementById('page2Hint');
-    setTimeout(() => {
-        page2Hint.classList.remove('hidden');
-    }, 5000);
-    
     // Show page 3 hint when page 2 becomes visible
     const page3Hint = document.getElementById('page3Hint');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.target.id === 'page2' && entry.isIntersecting) {
-                page2Hint.classList.add('hidden');
                 // Initialize page navigation for grid items when page 2 becomes visible
                 PageNavigation.init();
                 

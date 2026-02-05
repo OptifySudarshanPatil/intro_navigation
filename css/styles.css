@@ -524,30 +524,35 @@ body {
     }
 
     .container.page3 {
-        padding: 1.5rem;
+        padding: 0.15rem;
+        height: calc(100vh - 10px);
+        overflow: hidden;
     }
 
     .service-title {
-        font-size: 1.3rem;
-        margin-bottom: 0.5rem;
-    }
-
-    .carousel-slots {
-        gap: 1rem;
-    }
-
-    .carousel-wrapper {
-        height: 120px;
-    }
-
-    .carousel-slot {
-        padding: 0.8rem;
+        font-size: 1.1rem;
+        margin-bottom: 0.2rem;
     }
 
     .carousel-slots {
         gap: 0;
-        max-height: calc(100vh - 140px);
+        max-height: calc(100vh - 50px);
         overflow: hidden;
+        width: 100%;
+        max-width: none;
+    }
+
+    .carousel-wrapper {
+        height: calc(100vh - 60px);
+        width: 100%;
+    }
+
+    .carousel-slot {
+        padding: 0;
+        height: calc(100vh - 50px);
+        display: flex;
+        flex-direction: column;
+        width: 100%;
     }
 
     .carousel-slot {
@@ -556,6 +561,10 @@ body {
 
     .carousel-slot.active {
         display: block;
+    }
+
+    .carousel-image {
+        object-fit: cover;
     }
 
     .exit-btn {
