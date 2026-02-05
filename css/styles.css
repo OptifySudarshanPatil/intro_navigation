@@ -448,9 +448,9 @@ body {
 }
 
 /* ============================================
-   Landscape Mode (Mobile-First)
+   Landscape Mode (All Devices)
    ============================================ */
-@media (orientation: landscape) and (max-height: 500px) {
+@media (orientation: landscape) {
     .page {
         padding: 0.3rem 0.2rem;
         min-height: 100vh;
@@ -542,6 +542,20 @@ body {
 
     .carousel-slot {
         padding: 0.8rem;
+    }
+
+    .carousel-slots {
+        gap: 0;
+        max-height: calc(100vh - 140px);
+        overflow: hidden;
+    }
+
+    .carousel-slot {
+        display: none;
+    }
+
+    .carousel-slot.active {
+        display: block;
     }
 
     .exit-btn {
@@ -727,6 +741,15 @@ body {
 
     .carousel-slots {
         max-width: 600px;
-        gap: 1.8rem;
+        gap: 0;
+        overflow: hidden;
+    }
+
+    .carousel-slot {
+        display: none;
+    }
+
+    .carousel-slot.active {
+        display: block;
     }
 }

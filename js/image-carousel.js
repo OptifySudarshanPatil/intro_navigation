@@ -45,6 +45,13 @@ const ImageCarousel = (() => {
     };
 
     /**
+     * Check if in landscape view
+     */
+    const isLandscapeMobile = () => {
+        return window.matchMedia('(orientation: landscape)').matches;
+    };
+
+    /**
      * Move to next image in current slot
      */
     const nextImage = () => {
@@ -60,6 +67,18 @@ const ImageCarousel = (() => {
                 isCompleted = true;
                 handleCompletion();
                 return;
+            }
+
+            // Show next slot and hide previous ones (only for mobile landscape)
+            if (isLandscapeMobile()) {
+                const slots = document.querySelectorAll('.carousel-slot');
+                slots.forEach((slot, index) => {
+                    if (index === currentSlot) {
+                        slot.classList.add('active');
+                    } else {
+                        slot.classList.remove('active');
+                    }
+                });
             }
         }
 
@@ -92,10 +111,24 @@ const ImageCarousel = (() => {
      * Initialize carousel
      */
     const init = () => {
-        // Reset position for all tracks
-        getTracks().forEach((track, index) => {
+        // Reset position for all tracks and set up slot visibility
+        const tracks = getTracks();
+        const slots = document.querySelectorAll('.carousel-slot');
+        
+        tracks.forEach((track, index) => {
             track.style.transform = 'translateX(0)';
         });
+
+        // Show only first slot, hide others (only for mobile landscape)
+        if (isLandscapeMobile()) {
+            slots.forEach((slot, index) => {
+                if (index === 0) {
+                    slot.classList.add('active');
+                } else {
+                    slot.classList.remove('active');
+                }
+            });
+        }
 
         currentSlot = 0;
         currentImageInSlot = 0;
