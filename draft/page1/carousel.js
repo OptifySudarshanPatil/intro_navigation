@@ -16,16 +16,17 @@ const CarouselManager = (() => {
     };
 
     /**
-     * Show item at specific index
+     * Show item at specific index with odometer rolling effect
      */
     const showItem = (index) => {
         const items = getCarouselItems();
+        const itemHeight = 1.4; // em units (matches CSS height)
+
         items.forEach((item, i) => {
-            if (i === index) {
-                item.classList.add('active');
-            } else {
-                item.classList.remove('active');
-            }
+            // Calculate vertical position for odometer effect
+            const position = (i - index) * itemHeight;
+            // Roll in from top, display current, roll out to bottom
+            item.style.transform = `translateY(calc(${position}em))`;
         });
     };
 
