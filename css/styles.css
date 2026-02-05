@@ -398,29 +398,29 @@ body {
     }
 
     .container {
-        padding: 1rem;
+        padding: 1rem 0.75rem;
     }
 
     .services-title {
-        font-size: 1.6rem;
-        margin-bottom: 2rem;
+        font-size: 1.4rem;
+        margin-bottom: 1.2rem;
     }
 
     .grid-container {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
     }
 
     .grid-item {
-        aspect-ratio: 1 / 0.8;
+        aspect-ratio: 1.1 / 1;
     }
 
     .grid-content h3 {
-        font-size: 1.4rem;
+        font-size: 1.2rem;
     }
 
     .grid-content p {
-        font-size: 0.9rem;
+        font-size: 0.8rem;
     }
 
     .container.page3 {
@@ -451,37 +451,76 @@ body {
    Landscape Mode (Mobile-First)
    ============================================ */
 @media (orientation: landscape) and (max-height: 500px) {
+    .page {
+        padding: 0.3rem 0.2rem;
+        min-height: 100vh;
+        height: auto;
+    }
+
     .welcome-text {
-        font-size: 1.3rem;
+        font-size: 1.1rem;
         gap: 0.12em;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.3px;
     }
 
     .solutions-carousel {
-        min-width: 115px;
-        max-width: 180px;
+        min-width: 100px;
+        max-width: 160px;
         height: 5.2em;
     }
 
     .carousel-item {
-        font-size: 0.8em;
+        font-size: 0.75em;
     }
 
     .services-title {
-        font-size: 1.8rem;
-        margin-bottom: 1.5rem;
+        font-size: 0.75rem;
+        margin-bottom: 0.08rem;
+        line-height: 1;
     }
 
     .grid-container {
-        gap: 1.5rem;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.25rem;
+        width: 100%;
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+    }
+
+    .grid-item {
+        aspect-ratio: 4.5 / 1;
+        min-height: auto;
+        padding: 0.15rem 0.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .grid-content {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.02rem;
     }
 
     .grid-content h3 {
-        font-size: 1.2rem;
+        font-size: 0.55rem;
+        margin-bottom: 0;
+        line-height: 1;
     }
 
     .grid-content p {
-        font-size: 0.8rem;
+        font-size: 0.48rem;
+        margin: 0;
+        line-height: 1;
+    }
+
+    .services-container {
+        overflow-y: auto;
+        max-height: 100vh;
+        padding: 0.5rem;
     }
 
     .container.page3 {

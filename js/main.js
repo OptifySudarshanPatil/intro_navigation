@@ -7,6 +7,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     console.log('Optify Industrial Solutions - Application Loaded');
     
+    // Ensure page loads at the top
+    window.scrollTo(0, 0);
+    
     // Initialize orientation detection
     OrientationManager.init();
     
@@ -45,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.7 });
     
     observer.observe(document.getElementById('page2'));
     observer.observe(document.getElementById('page3'));
