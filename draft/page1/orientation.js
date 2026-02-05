@@ -34,6 +34,33 @@ const OrientationManager = (() => {
     };
 
     /**
+     * Request landscape orientation lock
+     */
+    const requestLandscape = async () => {
+        try {
+            // Check if Screen Orientation API is supported
+            if (screen.orientation && screen.orientation.lock) {
+                await screen.orientation.lock('landscape').catch(err => {
+                    console.log('Orientation lock not available:', err.message);
+                });
+            } else if (window.screen.lockOrientation) {
+                // Older API for some browsers
+                window.screen.lockOrientation('landscape');
+            } else if (window.screen.mozLockOrientation) {
+                // Firefox
+                window.screen.mozLockOrientation('landscape');
+            } else if (window.screen.msLockOrientation) {
+                // IE/Edge
+                window.screen.msLockOrientation('landscape');
+            } else {
+                console.log('Screen orientation lock not supported');
+            }
+        } catch (err) {
+            console.log('Could not lock orientation:', err.message);
+        }
+    };
+
+    /**
      * Handle orientation change
      */
     const handleOrientationChange = () => {
@@ -48,6 +75,11 @@ const OrientationManager = (() => {
      * Initialize orientation detection
      */
     const init = () => {
+        // Try to lock to landscape on page load if in portrait
+        if (isPortrait()) {
+            requestLandscape();
+        }
+        
         // Check on initial load
         handleOrientationChange();
 
@@ -58,7 +90,8 @@ const OrientationManager = (() => {
 
     return {
         init,
-        isPortrait
+        isPortrait,
+        requestLandscape
     };
 })();
 
