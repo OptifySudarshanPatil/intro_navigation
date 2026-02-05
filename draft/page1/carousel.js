@@ -9,6 +9,7 @@ const CarouselManager = (() => {
     let currentIndex = 0;
     let carouselInterval;
     let isResetting = false;
+    let isInitialLoad = true;
 
     /**
      * Get all carousel items
@@ -39,20 +40,54 @@ const CarouselManager = (() => {
                 offset = offset - itemCount;
             }
             
-            // Only show items within visible range: -1, 0, +1
+            // Visibility logic based on initial load
             item.classList.remove('active');
             item.style.transform = `translateY(${offset * itemHeight}em)`;
             
-            if (offset >= -1 && offset <= 1) {
-                item.style.visibility = 'visible';
-                
-                // Mark current as active (more opaque)
-                if (offset === 0) {
-                    item.classList.add('active');
+            // Initial load: only show 0 and +1, no -1
+            if (isInitialLoad) {
+                if (offset >= 0 && offset <= 1) {
+                    item.style.opacity = offset === 0 ? '1' : '0.5';
+                    item.style.visibility = 'visible';
+                    
+                    if (offset === 0) {
+                        item.classList.add('active');
+                    }
+                } else {
+                    item.style.opacity = '0';
+                    item.style.visibility = 'hidden';
                 }
             } else {
-                // Hide items that are wrapping around
-                item.style.visibility = 'hidden';
+                // Normal mode: show -1, 0, +1 with smooth fade
+                if (offset >= -1 && offset <= 1) {
+                    // Don't show -1 item immediately if it was just hidden (wrapping case)
+                    if (offset === -1) {
+                        // Delay visibility for wrapping items
+                        const wasHidden = item.style.visibility === 'hidden';
+                        if (wasHidden) {
+                            item.style.visibility = 'hidden';
+                            item.style.opacity = '0';
+                            setTimeout(() => {
+                                item.style.visibility = 'visible';
+                                item.style.opacity = '0.5';
+                            }, ANIMATION_TIME / 2);
+                        } else {
+                            item.style.opacity = '0.5';
+                            item.style.visibility = 'visible';
+                        }
+                    } else {
+                        item.style.opacity = offset === 0 ? '1' : '0.5';
+                        item.style.visibility = 'visible';
+                    }
+                    
+                    if (offset === 0) {
+                        item.classList.add('active');
+                    }
+                } else {
+                    // Fade out items that are out of range
+                    item.style.opacity = '0';
+                    item.style.visibility = 'hidden';
+                }
             }
         });
 
@@ -70,6 +105,11 @@ const CarouselManager = (() => {
      */
     const nextItem = () => {
         if (isResetting) return;
+
+        // After first rotation, enable normal -1 logic
+        if (isInitialLoad) {
+            isInitialLoad = false;
+        }
 
         const items = getCarouselItems();
         currentIndex = (currentIndex + 1) % items.length;
