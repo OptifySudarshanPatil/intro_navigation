@@ -15,60 +15,47 @@ document.addEventListener('DOMContentLoaded', () => {
         CarouselManager.init();
     }
     
-    // Initialize page navigation for grid items
-    PageNavigation.init();
-    
     // Show page 2 hint after 5 seconds on page 1
     const page2Hint = document.getElementById('page2Hint');
     setTimeout(() => {
         page2Hint.classList.remove('hidden');
     }, 5000);
     
-    // Hide page 2 hint when user scrolls or clicks on page 2
-    const hidePage2Hint = () => {
-        page2Hint.classList.add('hidden');
-    };
-    
-    window.addEventListener('scroll', hidePage2Hint, { once: true });
-    document.getElementById('page2').addEventListener('click', hidePage2Hint, { once: true });
-    
     // Show page 3 hint when page 2 becomes visible
     const page3Hint = document.getElementById('page3Hint');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.target.id === 'page2' && entry.isIntersecting) {
-                setTimeout(() => {
-                    page3Hint.classList.remove('hidden');
-                }, 1000); // Show hint after 1 second of viewing page 2
+                page2Hint.classList.add('hidden');
+                // Initialize page navigation for grid items when page 2 becomes visible
+                PageNavigation.init();
+                
+                // Hide page 1 to prevent scrolling back
+                document.getElementById('page1').classList.add('hidden');
             }
             
             if (entry.target.id === 'page3' && entry.isIntersecting) {
-                page3Hint.classList.add('hidden');
+                // Hide page 2 to prevent scrolling back
+                document.getElementById('page2').classList.add('hidden');
+                
                 // Initialize image carousel when page 3 becomes visible
-                if (document.querySelector('.carousel-track')) {
+                if (document.querySelector('.carousel-track') && !window.carouselInitialized) {
                     ImageCarousel.init();
+                    window.carouselInitialized = true;
                 }
             }
         });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.3 });
     
     observer.observe(document.getElementById('page2'));
     observer.observe(document.getElementById('page3'));
-    
-    // Exit button handler on page 3
-    const exitBtn = document.getElementById('exitBtn');
-    if (exitBtn) {
-        exitBtn.addEventListener('click', () => {
-            ImageCarousel.stop();
-            PageNavigation.backToServices();
-        });
-    }
     
     // Override image carousel auto-return to use page navigation
     const originalImageCarousel = window.ImageCarousel;
     if (originalImageCarousel) {
         const originalReturnToPage1 = originalImageCarousel.returnToPage1;
         originalImageCarousel.returnToPage1 = () => {
+            window.carouselInitialized = false;
             PageNavigation.backToPage1();
         };
     }

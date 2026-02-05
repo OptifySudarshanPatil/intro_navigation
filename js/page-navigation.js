@@ -10,7 +10,7 @@ const PageNavigation = (() => {
     const scrollToPage = (pageId) => {
         const page = document.getElementById(pageId);
         if (page) {
-            // Remove hidden class to make it visible
+            // Make page visible
             page.classList.remove('hidden');
             
             // Scroll to the page
@@ -32,8 +32,7 @@ const PageNavigation = (() => {
             serviceTitle.textContent = service.charAt(0).toUpperCase() + service.slice(1) + ' Details';
         }
         
-        // Hide page 2, show page 3
-        document.getElementById('page2').classList.add('hidden');
+        // Show page 3
         scrollToPage('page3');
     };
 
@@ -41,7 +40,9 @@ const PageNavigation = (() => {
      * Navigate back to page 2 from page 3
      */
     const backToServices = () => {
+        // Hide page 3
         document.getElementById('page3').classList.add('hidden');
+        // Show page 2 again
         document.getElementById('page2').classList.remove('hidden');
         scrollToPage('page2');
     };
@@ -50,8 +51,11 @@ const PageNavigation = (() => {
      * Navigate back to page 1
      */
     const backToPage1 = () => {
-        document.getElementById('page2').classList.add('hidden');
+        // Hide page 3
         document.getElementById('page3').classList.add('hidden');
+        // Show both page 1 and page 2 again
+        document.getElementById('page1').classList.remove('hidden');
+        document.getElementById('page2').classList.remove('hidden');
         scrollToPage('page1');
     };
 

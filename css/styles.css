@@ -360,7 +360,7 @@ body {
     height: 20px;
     border-right: 2px solid white;
     border-bottom: 2px solid white;
-    transform: rotate(-45deg);
+    transform: rotate(45deg);
     margin: 10px auto 0;
 }
 
