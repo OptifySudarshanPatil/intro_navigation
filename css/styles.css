@@ -536,20 +536,20 @@ body {
 
     .carousel-slots {
         gap: 0;
-        max-height: calc(100vh - 50px);
+        max-height: calc(100vh - 70px);
         overflow: hidden;
         width: 100%;
         max-width: none;
     }
 
     .carousel-wrapper {
-        height: calc(100vh - 60px);
+        height: calc(100vh - 80px);
         width: 100%;
     }
 
     .carousel-slot {
         padding: 0;
-        height: calc(100vh - 50px);
+        height: calc(100vh - 100px);
         display: flex;
         flex-direction: column;
         width: 100%;
