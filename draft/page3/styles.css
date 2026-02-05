@@ -1,0 +1,302 @@
+/* ============================================
+   Base Styles & Reset
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* ============================================
+   Container & Layout
+   ============================================ */
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+}
+
+.image-carousel-section {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+.service-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+/* ============================================
+   Carousel Slots
+   ============================================ */
+.carousel-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+    max-width: 600px;
+}
+
+.carousel-slot {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 8px;
+    padding: 1.5rem;
+    overflow: hidden;
+}
+
+.carousel-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: transform;
+}
+
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   Exit Button
+   ============================================ */
+.exit-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 215, 0, 0.3);
+    border: 2px solid rgba(255, 215, 0, 0.6);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.exit-btn:hover {
+    background: rgba(255, 215, 0, 0.5);
+    border-color: #ffd700;
+    transform: translateY(-2px);
+}
+
+.exit-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   Progress Indicator
+   ============================================ */
+.progress-indicator {
+    width: 100%;
+    max-width: 600px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ffd700, #ff9800);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+/* ============================================
+   Orientation Alert
+   ============================================ */
+.orientation-alert {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.orientation-alert.hidden {
+    display: none;
+}
+
+.alert-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    color: #333;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* ============================================
+   Small Mobile Screens
+   ============================================ */
+@media (max-width: 480px) {
+    .container {
+        padding: 3rem 1rem 1rem;
+    }
+
+    .service-title {
+        font-size: 1.4rem;
+    }
+
+    .carousel-wrapper {
+        height: 150px;
+    }
+
+    .carousel-slot {
+        padding: 1rem;
+    }
+
+    .exit-btn {
+        top: 10px;
+        left: 10px;
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ============================================
+   Landscape Mode (Mobile-First)
+   ============================================ */
+@media (orientation: landscape) and (max-height: 500px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    .service-title {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .carousel-slots {
+        gap: 1rem;
+    }
+
+    .carousel-wrapper {
+        height: 120px;
+    }
+
+    .carousel-slot {
+        padding: 0.8rem;
+    }
+
+    .exit-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================
+   Tablet Styles
+   ============================================ */
+@media (min-width: 481px) and (max-width: 767px) {
+    .service-title {
+        font-size: 1.8rem;
+    }
+
+    .carousel-wrapper {
+        height: 180px;
+    }
+
+    .carousel-slots {
+        max-width: 500px;
+        gap: 1.5rem;
+    }
+}
+
+/* ============================================
+   Desktop Styles
+   ============================================ */
+@media (min-width: 768px) and (orientation: portrait) {
+    html, body {
+        overflow: auto;
+    }
+
+    .container {
+        min-height: 100vh;
+        padding: 4rem 2rem 2rem;
+    }
+
+    .service-title {
+        font-size: 2.4rem;
+    }
+
+    .carousel-wrapper {
+        height: 250px;
+    }
+
+    .carousel-slots {
+        max-width: 700px;
+        gap: 2.5rem;
+    }
+
+    .carousel-slot {
+        padding: 2rem;
+    }
+}
+
+/* ============================================
+   Desktop Landscape
+   ============================================ */
+@media (min-width: 768px) and (orientation: landscape) {
+    .service-title {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .carousel-wrapper {
+        height: 220px;
+    }
+
+    .carousel-slots {
+        max-width: 600px;
+        gap: 1.8rem;
+    }
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optify Industrial Solutions</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Orientation Alert Modal -->
+    <div id="orientationAlert" class="orientation-alert hidden">
+        <div class="alert-content">
+            <p>Please rotate your device to landscape mode</p>
+        </div>
+    </div>
+
+    <!-- Page 1: Welcome with Carousel -->
+    <section class="page page-1" id="page1">
+        <div class="container">
+            <div class="welcome-section">
+                <h1 class="welcome-text">
+                    Welcome to Optify Industrial
+                    <span class="solutions-carousel">
+                        <span class="carousel-item active">Solutions</span>
+                        <span class="carousel-item">Sales</span>
+                        <span class="carousel-item">Support</span>
+                        <span class="carousel-item">Consulting</span>
+                    </span>
+                </h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 2 Hint (appears after 5 seconds on Page 1) -->
+    <div id="page2Hint" class="page-hint hidden">
+        <div class="hint-content">
+            <p>Scroll down to explore our services</p>
+            <div class="arrow-down"></div>
+        </div>
+    </div>
+
+    <!-- Page 2: Services Grid (hidden initially, below Page 1) -->
+    <section class="page page-2 hidden" id="page2">
+        <div class="container services-container">
+            <h2 class="services-title">Our Services</h2>
+            <div class="grid-container">
+                <div class="grid-item" data-service="sales">
+                    <div class="grid-content">
+                        <h3>Sales</h3>
+                        <p>Grow your business</p>
+                    </div>
+                </div>
+                <div class="grid-item" data-service="sales">
+                    <div class="grid-content">
+                        <h3>Sales</h3>
+                        <p>Grow your business</p>
+                    </div>
+                </div>
+                <div class="grid-item" data-service="support">
+                    <div class="grid-content">
+                        <h3>Support</h3>
+                        <p>24/7 Assistance</p>
+                    </div>
+                </div>
+                <div class="grid-item" data-service="support">
+                    <div class="grid-content">
+                        <h3>Support</h3>
+                        <p>24/7 Assistance</p>
+                    </div>
+                </div>
+                <div class="grid-item" data-service="consulting">
+                    <div class="grid-content">
+                        <h3>Consulting</h3>
+                        <p>Expert Guidance</p>
+                    </div>
+                </div>
+                <div class="grid-item" data-service="consulting">
+                    <div class="grid-content">
+                        <h3>Consulting</h3>
+                        <p>Expert Guidance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3 Hint (appears when scrolling to Page 2) -->
+    <div id="page3Hint" class="page-hint hidden">
+        <div class="hint-content">
+            <p>Scroll down to view service details</p>
+            <div class="arrow-down"></div>
+        </div>
+    </div>
+
+    <!-- Page 3: Service Details with Image Carousel (hidden initially, below Page 2) -->
+    <section class="page page-3 hidden" id="page3">
+        <button class="exit-btn" id="exitBtn">← Back to Services</button>
+        
+        <div class="container carousel-container">
+            <h2 class="service-title" id="serviceTitle">Service Details</h2>
+            
+            <div class="carousel-slots">
+                <!-- Slot 1 -->
+                <div class="carousel-slot">
+                    <div class="carousel-wrapper">
+                        <div class="carousel-track" data-slot="0">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Image+1" alt="Service Image 1">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Image+2" alt="Service Image 2">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Image+3" alt="Service Image 3">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Image+4" alt="Service Image 4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slot 2 -->
+                <div class="carousel-slot">
+                    <div class="carousel-wrapper">
+                        <div class="carousel-track" data-slot="1">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Feature+1" alt="Feature Image 1">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Feature+2" alt="Feature Image 2">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Feature+3" alt="Feature Image 3">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Feature+4" alt="Feature Image 4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slot 3 -->
+                <div class="carousel-slot">
+                    <div class="carousel-wrapper">
+                        <div class="carousel-track" data-slot="2">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Benefit+1" alt="Benefit Image 1">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Benefit+2" alt="Benefit Image 2">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Benefit+3" alt="Benefit Image 3">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Benefit+4" alt="Benefit Image 4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slot 4 -->
+                <div class="carousel-slot">
+                    <div class="carousel-wrapper">
+                        <div class="carousel-track" data-slot="3">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Result+1" alt="Result Image 1">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Result+2" alt="Result Image 2">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Result+3" alt="Result Image 3">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Result+4" alt="Result Image 4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-indicator">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/orientation.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/image-carousel.js"></script>
+    <script src="js/page-navigation.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

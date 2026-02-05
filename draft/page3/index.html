@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optify Industrial - Service Details</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Orientation Alert Modal -->
+    <div id="orientationAlert" class="orientation-alert hidden">
+        <div class="alert-content">
+            <p>Please rotate your device to landscape mode</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <button class="exit-btn" id="exitBtn">← Back</button>
+        
+        <section class="image-carousel-section">
+            <h2 class="service-title" id="serviceTitle">Service Details</h2>
+            
+            <div class="carousel-slots">
+                <!-- Slot 1 -->
+                <div class="carousel-slot">
+                    <div class="carousel-wrapper">
+                        <div class="carousel-track" data-slot="0">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Image+1" alt="Service Image 1">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Image+2" alt="Service Image 2">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Image+3" alt="Service Image 3">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Image+4" alt="Service Image 4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slot 2 -->
+                <div class="carousel-slot">
+                    <div class="carousel-wrapper">
+                        <div class="carousel-track" data-slot="1">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Feature+1" alt="Feature Image 1">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Feature+2" alt="Feature Image 2">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Feature+3" alt="Feature Image 3">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Feature+4" alt="Feature Image 4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slot 3 -->
+                <div class="carousel-slot">
+                    <div class="carousel-wrapper">
+                        <div class="carousel-track" data-slot="2">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Benefit+1" alt="Benefit Image 1">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Benefit+2" alt="Benefit Image 2">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Benefit+3" alt="Benefit Image 3">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Benefit+4" alt="Benefit Image 4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slot 4 -->
+                <div class="carousel-slot">
+                    <div class="carousel-wrapper">
+                        <div class="carousel-track" data-slot="3">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Result+1" alt="Result Image 1">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Result+2" alt="Result Image 2">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Result+3" alt="Result Image 3">
+                            <img class="carousel-image" src="https://via.placeholder.com/400x300?text=Result+4" alt="Result Image 4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-indicator">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="orientation.js"></script>
+    <script src="image-carousel.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
