@@ -31,10 +31,23 @@ const CarouselManager = (() => {
         }
 
         items.forEach((item, i) => {
-            // Use modulo to create seamless wrapping
-            const offset = (i - index + itemCount) % itemCount;
-            const position = offset < itemCount / 2 ? offset : offset - itemCount;
-            item.style.transform = `translateY(calc(${position * itemHeight}em))`;
+            // Calculate offset with wrapping
+            let offset = (i - index + itemCount) % itemCount;
+            
+            // Map to negative for items above: if offset > half, wrap to negative
+            if (offset > itemCount / 2) {
+                offset = offset - itemCount;
+            }
+            
+            // Only show items within visible range (current, incoming, outgoing)
+            // Hide items that are wrapped around from the back
+            if (offset >= -1 && offset <= 1) {
+                item.style.visibility = 'visible';
+                item.style.transform = `translateY(${offset * itemHeight}em)`;
+            } else {
+                item.style.visibility = 'hidden';
+                item.style.transform = `translateY(${offset * itemHeight}em)`;
+            }
         });
 
         if (skipTransition) {
